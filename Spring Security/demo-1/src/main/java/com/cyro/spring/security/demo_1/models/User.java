@@ -29,4 +29,5 @@ public class User {
 
     @Column(name = "role", nullable = false)
     private List<String> roles  = new ArrayList<>();
+
 }

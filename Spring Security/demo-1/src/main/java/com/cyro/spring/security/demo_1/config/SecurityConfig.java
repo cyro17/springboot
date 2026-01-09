@@ -38,7 +38,7 @@ public class SecurityConfig {
 
 
   @Bean
-  public DaoAuthenticationProvider daoAuthenticationProvider() throws Exception {
+  public DaoAuthenticationProvider daoAuthenticationProvider() throws Exception{
     DaoAuthenticationProvider daoAuthenticationProvider = new DaoAuthenticationProvider();
     daoAuthenticationProvider.setUserDetailsService(userDetailsService);
     daoAuthenticationProvider.setPasswordEncoder(passwordEncoder());
@@ -49,5 +49,7 @@ public class SecurityConfig {
   public BCryptPasswordEncoder passwordEncoder() {
     return new BCryptPasswordEncoder();
   }
+
+
 
 }
