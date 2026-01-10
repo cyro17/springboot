@@ -7,6 +7,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.ProviderManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
@@ -15,9 +16,9 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 import java.util.Arrays;
-
 
 @EnableWebSecurity
 @Configuration
@@ -26,6 +27,9 @@ public class SecurityConfig {
   @Autowired
   private UserDetailsServiceImpl userDetailsService;
 
+  @Autowired
+  private JwtAuthFiler jwtAuthFiler;
+
   @Bean
   public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
     return httpSecurity
@@ -33,9 +37,10 @@ public class SecurityConfig {
             sessionConfig.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .authorizeHttpRequests(request->request
             .requestMatchers("/public/**", "/auth/**").permitAll()
-//            .requestMatchers("/admin/**").hasRole("ADMIN")
+            .requestMatchers("/admin/**").hasAnyRole("ADMIN", "USER")
             .anyRequest().authenticated())
         .csrf(Customizer-> Customizer.disable())
+        .addFilterBefore(jwtAuthFiler, UsernamePasswordAuthenticationFilter.class)
         .build();
   }
 

@@ -5,7 +5,7 @@ import com.cyro.spring.security.demo_1.dto.LoginRequestDTO;
 import com.cyro.spring.security.demo_1.dto.LoginResponseDTO;
 import com.cyro.spring.security.demo_1.dto.SignupRequestDTO;
 import com.cyro.spring.security.demo_1.dto.SignupResponseDTO;
-import com.cyro.spring.security.demo_1.service.AuthService;
+import com.cyro.spring.security.demo_1.config.AuthService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

@@ -35,7 +35,12 @@ public class JwtUtil {
   }
 
   public String gerUsernameFromToken(String token) {
-    return null;
+    return Jwts.parser()
+        .verifyWith(getSecretKey())
+        .build()
+        .parseSignedClaims(token)
+        .getPayload()
+        .getSubject();
   }
 
 }
