@@ -53,7 +53,6 @@ public class AuthService {
       throw new AuthorizationDeniedException("Invalid username or password");
     }
 
-
   }
 
   public SignupResponseDTO signup(SignupRequestDTO signupRequestDto) {
